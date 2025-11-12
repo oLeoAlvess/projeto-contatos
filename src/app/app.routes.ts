@@ -10,4 +10,17 @@ export const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full',
   },
+
+  {
+    path: 'adicionar',
+    loadComponent: () =>
+      import('./adicionar/adicionar.page').then((m) => m.AdicionarPage),
+  },
+  {
+    path: 'listar-contatos',
+    loadComponent: () =>
+      import('./listar-contatos/listar-contatos.page').then(
+        (m) => m.ListarContatosPage
+      ),
+  },
 ];

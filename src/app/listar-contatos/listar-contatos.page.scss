@@ -1,0 +1,57 @@
+/* Estilos simples e limpos para a listagem (sem avatar) */
+.contact-item {
+  padding: 12px 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  display: block;
+  background: transparent;
+}
+
+.contact-name {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ion-color-step-900, #ffffff);
+}
+
+.contact-meta {
+  margin: 0;
+  font-size: 13px;
+  color: #d1d1d1;
+}
+
+.contact-address {
+  margin: 6px 0 0 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 8px;
+  color: #666;
+}
+
+.empty-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.bottom-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 0 24px 0;
+}
+
+@media (min-width: 700px) {
+  .contact-item {
+    padding: 14px 18px;
+  }
+  .bottom-actions {
+    justify-content: flex-start;
+  }
+}

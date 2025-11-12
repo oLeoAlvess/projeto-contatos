@@ -1,0 +1,35 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Adicionar Contato</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="add-wrapper">
+    <p class="hint">Preencha os dados do contato e clique em Salvar.</p>
+
+    <form (ngSubmit)="salvarContato()">
+      <ion-list>
+        <ion-item>
+          <ion-label position="stacked">Nome</ion-label>
+          <ion-input [(ngModel)]="contato.name" name="name" required></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Email</ion-label>
+          <ion-input type="email" [(ngModel)]="contato.email" name="email"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Telefone</ion-label>
+          <ion-input [(ngModel)]="contato.phone" name="phone"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-button expand="block" type="submit" class="save-btn" [disabled]="isSaving">{{ isSaving ? 'Salvando...' : 'Salvar Contato' }}</ion-button>
+        </ion-item>
+      </ion-list>
+    </form>
+    <div class="form-actions">
+      <ion-button routerLink="/home" fill="clear">Cancelar</ion-button>
+    </div>

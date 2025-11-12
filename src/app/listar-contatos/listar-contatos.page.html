@@ -1,0 +1,49 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Lista de Contatos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/adicionar-contato" title="Adicionar">
+        <ion-icon slot="icon-only" name="person-add"></ion-icon>
+      </ion-button>
+      <ion-button routerLink="/home" title="Home">
+        <ion-icon slot="icon-only" name="home"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ng-container *ngIf="contatos$ | async as contatos; else loading">
+    <ion-list *ngIf="contatos?.length; else noResults">
+      <ion-item *ngFor="let c of contatos" class="contact-item">
+        <ion-label>
+          <h2 class="contact-name">{{ c.name }}</h2>
+          <p class="contact-meta">{{ c.email }} <span *ngIf="c.phone">• {{ c.phone }}</span></p>
+          <p class="contact-address" *ngIf="c.address">{{ c.address?.street }}, {{ c.address?.city }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    <div class="bottom-actions">
+      <ion-button routerLink="/adicionar" fill="clear">Adicionar Contato</ion-button>
+      <ion-button routerLink="/home" fill="clear">Página Inicial</ion-button>
+    </div>
+  </ng-container>
+
+  <ng-template #loading>
+    <div class="empty-state">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Carregando contatos...</p>
+    </div>
+  </ng-template>
+
+  <ng-template #noResults>
+    <div class="empty-state">
+      <p>Nenhum contato encontrado.</p>
+      <div class="empty-actions">
+        <ion-button routerLink="/adicionar" color="primary">Adicionar contato</ion-button>
+        <ion-button routerLink="/home" fill="clear">Voltar</ion-button>
+      </div>
+    </div>
+  </ng-template>
+</ion-content>
